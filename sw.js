@@ -1,7 +1,7 @@
 // Red primero para recibir mejoras; si no hay conexión, la copia guardada.
-const CACHE = 'mi-progreso-v1';
+const CACHE = 'mi-progreso-v2';
 const FILES = ['./', 'index.html', 'local.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  'fonts/red-hat-display-latin-wght-normal.woff2', 'fonts/red-hat-text-latin-wght-normal.woff2'];
+  'fonts/onest-latin-wght-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('mi-progreso-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
